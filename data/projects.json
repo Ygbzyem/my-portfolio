@@ -529,8 +529,9 @@
         "Encoder speed loop with dead-band feed-forward"
       ]
     ],
-    "image": "media/photos/robot.jpg",
-    "imageAlt": "The robot: 3D-printed base with the line sensor arm, perfboard electronics layer on top",
+    "image": "assets/img/line-robot.jpg",
+    "imageAlt": "The championship robot: 3D-printed base, perfboard electronics layer on top",
+    "photo": true,
     "body": [
       [
         "p",

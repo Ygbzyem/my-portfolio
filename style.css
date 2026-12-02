@@ -1478,6 +1478,19 @@ ADDITIONS: hero role, links, project data, detail page
 
 }
 
+.detail figure.photo{
+    max-width:640px;
+    margin:28px auto;
+    padding:0;
+    overflow:hidden;
+    background:var(--card);
+}
+
+.detail figure.photo img{
+    width:100%;
+    max-height:none;
+}
+
 .detail figcaption{
 
     color:#45556b;
@@ -1931,4 +1944,11 @@ nav{
     .project-grid{
         grid-template-columns:1fr;
     }
+}
+
+/* after the base figcaption rule so it wins */
+.detail figure.photo figcaption{
+    margin:0;
+    padding:12px 18px;
+    color:var(--gray);
 }

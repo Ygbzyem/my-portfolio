@@ -1,6 +1,8 @@
 // Renders projects from data/projects.json; #p/<slug> opens a project page.
 // projects.json is author-controlled, so its "body" strings may contain inline HTML.
 const RAW = (repo, path) => `https://raw.githubusercontent.com/${repo}/main/${path}`;
+// "assets/..." is a file in this site; anything else is a path inside the project repo
+const imgSrc = (p) => (p.image.startsWith("assets/") ? p.image : RAW(p.repo, p.image));
 const $ = (sel) => document.querySelector(sel);
 const home = $("#main"), detail = $("#detail");
 let projects = [], activeTag = "All";
@@ -70,7 +72,7 @@ function renderDetail(p) {
     <div class="detail-panel">${specs(p.specs)}
       <div class="card-links" style="margin-top:20px"><a class="back-link" href="https://github.com/${p.repo}" target="_blank" rel="noopener"><i class="fab fa-github"></i> Source code on GitHub ↗</a></div>
     </div>
-    ${p.image ? `<figure><img src="${RAW(p.repo, p.image)}" alt="${p.imageAlt || ""}" loading="lazy"><figcaption>${p.imageAlt || ""}</figcaption></figure>` : ""}
+    ${p.image ? `<figure${p.photo ? ' class="photo"' : ""}><img src="${imgSrc(p)}" alt="${p.imageAlt || ""}" loading="lazy"><figcaption>${p.imageAlt || ""}</figcaption></figure>` : ""}
     <div class="prose">${p.body.map(block).join("")}</div>`;
   document.title = `${p.title} | Tung Pham`;
 }
