@@ -509,8 +509,13 @@
       "ESP32-S3",
       "PlatformIO"
     ],
-    "summary": "High-speed line follower on ESP32-S3 built for the F-Chip line-maze contest. It handles junctions, sharp corners and dashed lines, steers around a brick on the track and re-acquires the line.",
+    "team": "Team of 4",
+    "summary": "ESP32-S3 line-maze robot that won first place in the F-Chip F-Maze-Solving final (December 2026) with a 56 s run. It handles junctions, square, hexagon and circle clusters and dashed lines, and steers around a brick on the track.",
     "specs": [
+      [
+        "Result",
+        "1st place, F-Maze-Solving final · 56 s"
+      ],
       [
         "MCU",
         "ESP32-S3 (MakerEDU MKE-K01)"
@@ -521,21 +526,65 @@
       ],
       [
         "Control",
-        "Per-wheel speed loop from N20 encoders"
-      ],
-      [
-        "Tuning",
-        "OLED menu, Serial or Wi-Fi page, saved in NVS"
+        "Encoder speed loop with dead-band feed-forward"
       ]
     ],
+    "image": "media/photos/robot.jpg",
+    "imageAlt": "The robot: 3D-printed base with the line sensor arm, perfboard electronics layer on top",
     "body": [
       [
         "p",
-        "The robot follows the line with an 8-channel analog sensor array that is calibrated per channel, compensated for sensor lag and protected against a stuck channel. Each wheel has its own speed loop from the quadrature encoders, and an MPU6050 gives the heading."
+        "The robot follows the line with an 8-channel analog sensor array that is calibrated per channel, compensated for sensor lag and protected against a stuck channel. Each wheel has its own speed loop from the quadrature encoders, with dead-band feed-forward, and an MPU6050 holds the heading."
       ],
       [
         "p",
-        "A front VL53L0X distance sensor detects a brick on the track. The robot drives around it and finds the line again. A DEMO run records the track map and a FAST run replays it."
+        "A front VL53L0X detects a brick on the track. The robot drives around it and finds the line again; an ARC mode passes the brick in one curve without stopping. A DEMO run records the track map and a FAST run replays it."
+      ],
+      [
+        "h",
+        "Results"
+      ],
+      [
+        "p",
+        "The robot won the F-Chip F-Maze-Solving final in December 2026 with a completion time of 56 s, running release v1.0.0 (firmware C3.33, 500 rpm motor setup). <a href=\"https://www.youtube.com/shorts/COkNXPKl4v0\" target=\"_blank\" rel=\"noopener\">Video of the run ↗</a>"
+      ],
+      [
+        "table",
+        "Status at the end of the project",
+        [
+          "Part",
+          "Status"
+        ],
+        [
+          [
+            "Line following, 90° corners, zigzags, dashed lines",
+            "Done"
+          ],
+          [
+            "Square and hexagon clusters",
+            "Done, high success rate on the real track"
+          ],
+          [
+            "Touching-circle cluster",
+            "Works, but inconsistent on the real track"
+          ],
+          [
+            "Obstacle avoidance, flowing mode",
+            "Done, used in the final"
+          ],
+          [
+            "ARC obstacle avoidance",
+            "Works, not used in the final"
+          ],
+          [
+            "Self-crossing loop (X crossing)",
+            "Open, kept as an experiment"
+          ]
+        ]
+      ],
+      [
+        "note",
+        "The project is closed. The full report (design, algorithms, simulation results, in English and Vietnamese) is attached to the <a href=\"https://github.com/Ygbzyem/Robot-Line-Follower-Obstacles-Detector/releases/tag/v1.0.0\" target=\"_blank\" rel=\"noopener\">v1.0.0 release</a>."
       ],
       [
         "h",
@@ -543,30 +592,19 @@
       ],
       [
         "p",
-        "ESP32-S3 (MakerEDU MKE-K01 + MKE-B01 shield), 2 × N20 encoder motors on a TB6612FNG driver, 8-channel analog line sensor, VL53L0X, MPU6050, SSD1306 OLED, 3 buttons, buzzer, 2S 18650 battery."
+        "ESP32-S3 (MakerEDU MKE-K01 + MKE-B01 shield), 2 × N20 500 rpm encoder motors on a TB6612FNG driver, 8-channel analog line sensor, VL53L0X, MPU6050, SSD1306 OLED, 3 buttons, buzzer, 2S 18650 battery. A 3D-printed base carries the motors, battery and sensor arm; the electronics sit on a perfboard layer above it."
       ],
       [
         "h",
-        "Track features handled"
-      ],
-      [
-        "list",
-        [
-          "Junctions and clusters on square and hexagon grids",
-          "90° corners, zigzags, dashed lines and arcs",
-          "Obstacle avoidance followed by line re-acquisition"
-        ]
-      ],
-      [
-        "h",
-        "Testing"
+        "Testing and tuning"
       ],
       [
         "list",
         [
           "Bring-up sketches for every peripheral (power, buttons, OLED, motor driver, line sensor, drive-straight) and full-robot integration tests, run in the order of a written test plan.",
           "A CI build compiles every sketch on each push.",
-          "Parameters can be exported as one line over Serial and pasted back to restore a tuning."
+          "A PC simulator compiles the unmodified contest sketch and runs it on simulated tracks with clusters, crossings and bricks.",
+          "Tuning through an OLED menu, Serial commands or a Wi-Fi page; values are stored in NVS and can be exported as one line and pasted back."
         ]
       ],
       [
@@ -582,16 +620,20 @@
         ],
         [
           [
+            "v1.0.0 (C3.33)",
+            "Championship firmware: circle-cluster arc following, stale corner-lock fix, 500 rpm parameters"
+          ],
+          [
+            "C3.34",
+            "X-crossing experiment written after the final, not used in a race"
+          ],
+          [
+            "C3.11b",
+            "Best version for 500 rpm motors: hexagon-cluster heading lock"
+          ],
+          [
             "C3.9",
-            "Contest firmware running on the robot"
-          ],
-          [
-            "v3.9.1",
-            "Parallel version B"
-          ],
-          [
-            "v3.8",
-            "Version C with wrong-way guard"
+            "Circle-cluster exit, avoidance toward the bend, anti-stall pivot"
           ],
           [
             "v3.5.1",

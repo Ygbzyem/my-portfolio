@@ -1459,6 +1459,8 @@ ADDITIONS: hero role, links, project data, detail page
     display:block;
     max-width:100%;
     height:auto;
+    max-height:560px;
+    width:auto;
     margin:auto;
 }
 
