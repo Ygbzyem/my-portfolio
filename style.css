@@ -15,59 +15,62 @@ html{
 }
 
 /* Background / colour tokens. Change --bg (and --card) here to adjust the background.
-   Night is the default; Mist is the light theme chosen with the sun/moon button. */
+   Night (default): graphite with a steel-blue accent.
+   Paper (light): warm off-white, same blue a shade darker. */
 :root{
-    --bg:#0b1119;
-    --card:#121b27;
-    --card2:#16212f;
-    --line:#1f2c3b;
+    --bg:#0f1216;
+    --card:#161a20;
+    --card2:#1a1f26;
+    --line:#262c35;
 
-    --accent:#4fb3c4;
-    --accent2:#2d7f8c;
-    --accent-ink:#04141a;
-    --accent-soft:rgba(79,179,196,.10);
-    --accent-border:rgba(79,179,196,.20);
-    --gold:#c9974f;
+    --accent:#7aa7d9;
+    --accent2:#4f7fb3;
+    --accent-ink:#0b1622;
+    --accent-soft:rgba(122,167,217,.09);
+    --accent-border:rgba(122,167,217,.22);
+    --gold:#c9a063;
 
-    --text:#eef2f7;
-    --gray:#9fb0c3;
+    --text:#e8eaed;
+    --gray:#9aa2ad;
 
-    --header-bg:rgba(11,17,25,.88);
+    --header-bg:rgba(15,18,22,.88);
     --shadow:rgba(0,0,0,.35);
 
-    --track:#0f1826;
-    --track-border:#1c2a3d;
+    --track:#13171c;
+    --track-border:#242a32;
 
     --serif:"Charis SIL", Charter, "Bitstream Charter", Georgia, serif;
+    --sans:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+    --mono:"IBM Plex Mono", ui-monospace, Consolas, monospace;
 }
 
 :root[data-theme="light"]{
     color-scheme:light;
 
-    --bg:#eaeff3;
-    --card:#f7f9fb;
-    --card2:#eef2f6;
-    --line:#d3dce4;
+    --bg:#f6f6f3;
+    --card:#ffffff;
+    --card2:#f0f0ec;
+    --line:#dedfd9;
 
-    --accent:#1f7c8a;
-    --accent2:#155e69;
+    --accent:#2f5f94;
+    --accent2:#244b76;
     --accent-ink:#ffffff;
-    --accent-soft:rgba(31,124,138,.09);
-    --accent-border:rgba(31,124,138,.24);
-    --gold:#9c6b2e;
+    --accent-soft:rgba(47,95,148,.07);
+    --accent-border:rgba(47,95,148,.22);
+    --gold:#8f6428;
 
-    --text:#18222d;
-    --gray:#4f5e6d;
+    --text:#1b1f24;
+    --gray:#59616b;
 
-    --header-bg:rgba(234,239,243,.9);
-    --shadow:rgba(15,23,42,.10);
+    --header-bg:rgba(246,246,243,.9);
+    --shadow:rgba(20,24,30,.08);
 
-    --track:#e6edf3;
-    --track-border:#d3dde6;
+    --track:#ecece7;
+    --track-border:#dcddd6;
 }
 
 body{
-    font-family:'Inter',sans-serif;
+    font-family:var(--sans);
 
     background:var(--bg);
 
@@ -999,7 +1002,7 @@ footer h2{
 
     color:var(--gray);
 
-    font-family:'JetBrains Mono',monospace;
+    font-family:var(--mono);
 
     font-size:16px;
 
@@ -1264,7 +1267,7 @@ ADDITIONS: hero role, links, project data, detail page
 
     border-radius:30px;
 
-    font:500 14px 'Inter',sans-serif;
+    font:500 14px var(--sans);
 
     color:var(--gray);
 
@@ -1298,7 +1301,7 @@ ADDITIONS: hero role, links, project data, detail page
 
     justify-content:space-between;
 
-    font-family:'JetBrains Mono',monospace;
+    font-family:var(--mono);
 
     font-size:12px;
 
@@ -1351,7 +1354,7 @@ ADDITIONS: hero role, links, project data, detail page
 
 .card-specs li span{
 
-    font-family:'JetBrains Mono',monospace;
+    font-family:var(--mono);
 
     font-size:12px;
 
@@ -1493,7 +1496,7 @@ ADDITIONS: hero role, links, project data, detail page
 
 .detail figcaption{
 
-    color:#45556b;
+    color:#4a525c;
 
     font-size:13px;
 
@@ -1561,7 +1564,7 @@ ADDITIONS: hero role, links, project data, detail page
 
 .detail code{
 
-    font-family:'JetBrains Mono',monospace;
+    font-family:var(--mono);
 
     font-size:.88em;
 
@@ -1641,7 +1644,7 @@ ADDITIONS: hero role, links, project data, detail page
 
 .detail td{
 
-    font-family:'JetBrains Mono',monospace;
+    font-family:var(--mono);
 
     font-size:14px;
 
@@ -1788,7 +1791,7 @@ section.hero{
 
 .hero-email{
     margin-top:18px;
-    font:14px 'JetBrains Mono', monospace;
+    font:14px var(--mono);
     color:var(--gray);
     user-select:all;
 }
@@ -1951,4 +1954,13 @@ nav{
     margin:0;
     padding:12px 18px;
     color:var(--gray);
+}
+
+/* headings share the serif of the name (and of the CV) */
+.section-title,
+footer h2,
+.detail-head h1{
+    font-family:var(--serif);
+    font-weight:700;
+    letter-spacing:-.01em;
 }
